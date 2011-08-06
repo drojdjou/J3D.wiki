@@ -1,6 +1,6 @@
 _Note: Please refer to the [Hello Cube](http://www.everyday3d.com/j3d/demo/000_HelloCube.html) demo to see this code at work._
 
-Here's a complete code listing to make a red rotating cube animation with J3D. Place this code inside a script tag in your documents head section:
+Here's a complete code listing to make a red rotating cube animation with J3D. Place this code inside a \<script\> tag in your documents \<head\> section:
 
 	var engine, cube, light;
 	
