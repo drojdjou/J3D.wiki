@@ -1,1 +1,1 @@
-[[How to create a cube]]
+1. [[How to create a cube]]
