@@ -1,6 +1,6 @@
 _Note: Please refer to the [Hello Cube](http://www.everyday3d.com/j3d/demo/000_HelloCube.html) demo to see this code at work._
 
-Here's a complete code listing to make a red rotating cube animation with J3D. Place this code inside a `\<script\>` tag in your document's `\<head\>` section:
+Here's a complete code listing to make a red rotating cube animation with J3D. Place this code inside a `<script>` tag in your document's `<head>` section:
 
 	<script type="text/javascript" src="j3d.js"></script>
 	<script>
@@ -39,7 +39,9 @@ Here's a complete code listing to make a red rotating cube animation with J3D. P
 
 	</script>
 
-The main element of any J3D application is the `engine` object - you need to create and instance of `J3D.Engine` before you can do anything else. The engine will take care of creating a `canvas` element in your document and getting it's webgl context. 
+The main element of any J3D application is the `engine` object - you need to create and instance of `J3D.Engine` before you can do anything else. The engine will take care of creating a `canvas` element in your document and getting it's webgl context.
+
+The `engine` has a `scene` property to which you can add the objects that populate your environment. Before we do this however, we can set it's `ambient` property to a color that is lighter than dark - this way object that are not lit by any light will not be entirely black. With J3D you use `J3D.Color` class to define colors - the arguments are red, green, blue and alpha values in range [0-1].
 
 Back to wiki [[Home]] page.
 
