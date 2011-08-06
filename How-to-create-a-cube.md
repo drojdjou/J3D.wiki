@@ -30,10 +30,10 @@ Here's a complete code listing to make a red rotating cube animation with J3D. P
 	}
 	
 	function draw() {
-		requestAnimationFrame(draw);
 		cube.rotation.x += Math.PI * J3D.Time.deltaTime / 6000;
 		cube.rotation.y += Math.PI/2 * J3D.Time.deltaTime / 3000;
 		engine.render();
+                requestAnimationFrame(draw);
 	}
 
 Back to wiki [[Home]] page.
