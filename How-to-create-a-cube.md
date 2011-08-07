@@ -23,10 +23,13 @@ Here's a complete code listing to make a red rotating cube animation with J3D. P
 		cube.renderer = new J3D.Phong();
 		cube.renderer.color = new J3D.Color(1,0,0,1);
 		
-		engine.camera = new J3D.Camera();
-		engine.camera.transform.position.z = 4;
+		camera = new J3D.Transform();
+		camera.camera = new J3D.Camera();
+		camera.position.z = 4;
+		engine.camera = camera;
 
-		engine.scene.add(engine.camera.transform, cube, light);
+		engine.scene.add(camera, cube, light);
+
 		draw();
 	}
 	
@@ -57,9 +60,11 @@ The cube transform that we create next will hold our 3d cube objects. A 3d objec
 
 ## Camera
 
-Next we need to create a camera - this is our point of view in the 3d world. To do this, we create an instance of `J3D.Camera`. Note that the camera object already has a `transform` property and we do not need to create a new `J3D.Transform` object for it. By default all transform have the position of 0,0,0. In this case it means that our camera is located right in the center of the cube. That is why we move it 4 units along the z-axis, to see the cube from the outside.
+Next we need to create a camera - this is our point of view in the 3d world. Same as with everything else in J3D the camera is also a transform type of object, so we start by creating a new instance of `J3D.Transform`. By default all transforms have the position of 0,0,0. In this case it means that our camera is located right in the center of the cube. That is why we move it 4 units along the z-axis, to see the cube from the outside. Now we need to attach an actual camera object - of type `J3D.Camera`. With no paramaters passed in the constructor it will create a default perspective camera with 45 degree field of view - useful for most simple cases.
 
-Finally, using `scene.add` we add ALL the transforms to the scene. Our setup is now ready, we can start rendering. 
+One thing left to do: we need to instruct the engine that this is our point of view when rendering. We do that by assigning the camera transform to the `camera` property of the engine object.  
+
+Finally, using `scene.add` we add ALL the transforms to the scene, including the light and the camera. Our setup is now ready, we can start rendering. 
 
 ## Rendering & animation
 
