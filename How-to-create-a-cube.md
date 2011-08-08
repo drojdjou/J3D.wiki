@@ -44,25 +44,36 @@ Here's a complete code listing to make a red rotating cube animation with J3D. P
 	
 ## Engine
 
-The main element of any J3D application is the `engine` object - you need to create and instance of `J3D.Engine` before you can do anything else. The engine will take care of creating a `canvas` element in your document and getting it's webgl context.
+The main element of any J3D application is the `engine` object - you need to create and instance of `J3D.Engine` before you can do anything else. By default, the engine constructor function will take care of creating a full-window `canvas` element in your document and getting it's webgl context into a global variable called `gl`. If you wish to use a specific canvas you can pass is a the first argument, like this:
 
-The `engine` has a `scene` property to which you can add the objects that populate your environment. Before we do this however, we can set it's `ambient` light property to a color - this way object that are not lit by any light will not be entirely black. With J3D you use `J3D.Color` class to define colors - the arguments are red, green, blue and alpha values in range [0-1].
+	var canvas = document.getElementsById("mycanvas");
+	var engine = new J3D.Engine(canvas);
 
-Ambient light alone will allow us to see colors but everything will be flat - since it simulates light coming from any direction at any angle, making all the object have a uniform color. To add depth to the scene we need a directional light as well. 
+Once initialized, the `engine` exposes a `scene` property to which you can add the objects that populate your 3d world. 
 
-## Transform
+Before we do this however, we can define a background color (called 'clear color' in WebGL) and set the scene's `ambient` light property to a color value - this way object that are not lit by any light will not be entirely black. The `J3D.Color` class to define colors - the arguments are red, green, blue and alpha values in range [0-1] and some basic colors have predefined constants.
+
+## Transforms
 
 In J3D every object in the scene is a `transform`. We start by creating an instance of `J3D.Transform` and later attach different elements to it. This simple scene has a light, a cube and a camera - all of them are transforms. A transform in itself is an invisible point in space that has a position, rotation and scale.
 
-The light transform has a `light` property defined that is an instance of `J3D.Light`. This way we inform the engine that this is a light source.
+## Light sources
 
-The cube transform that we create next will hold our 3d cube objects. A 3d object needs to have two properties: `geometry` that defines it's shape and `renderer` that defined how it will look. For the shape we use the build in `J3D.Primitive.Cube` function to create a cube of size 1. As the renderer we use the built in `J3D.Phong` shader. Phong is a shader that can be either flat colored or use a texture and it reacts to light. In this simple case we will use just a red color, as defined by assigning an instance of `J3D.Color` to the `color` property of the renderer.
+Ambient light alone will allow us to see colors but everything will be flat - since it simulates light coming from any direction at any angle, making all the object have a uniform color. To add depth to the scene we need a directional light as well. Directional light is used to defined big but distant light sources - ex. the sun. Since they are so distant, we can approximate that all the rays coming from this source are parallel. Directional light is the only light type currently supported by J3D.
 
-## Camera
+Going back to our transform that will be the light source: it has a `light` property to which we assign an instance of `J3D.Light`. This way we inform the engine that this is a light source. Note that in case of directional light, it's position and rotation in space doesn't matter - only the direction of the light does.
 
-Next we need to create a camera - this is our point of view in the 3d world. Same as with everything else in J3D the camera is also a transform type of object, so we start by creating a new instance of `J3D.Transform`. By default all transforms have the position of 0,0,0. In this case it means that our camera is located right in the center of the cube. That is why we move it 4 units along the z-axis, to see the cube from the outside. Now we need to attach an actual camera object - of type `J3D.Camera`. With no paramaters passed in the constructor it will create a default perspective camera with 45 degree field of view - useful for most simple cases.
+## 3D Objects - geometries and renderers
 
-One thing left to do: we need to instruct the engine that this is our point of view when rendering. We do that by assigning the camera transform to the `camera` property of the engine object.  
+The cube transform that we create next will hold our 3d cube object. A 3d object needs to have two properties: `geometry` that defines it's shape and `renderer` that defined how it will look. For the shape we use the build in `J3D.Primitive.Cube` function to create a cube of size 1. As the renderer we use the built-in `J3D.Phong` shader. Phong is a shader that can be either flat colored or use a texture and it reacts to light. In this simple case we will use just a flat red color, as defined by assigning an instance of `J3D.Color` to the `color` property of the renderer.
+
+## Cameras
+
+Next we need to create a camera - this is our point of view in the 3d world. Same as with everything else in J3D, the camera is also a transform.
+
+We start by creating a new instance of `J3D.Transform`. By default all transforms have the position of 0,0,0. In this case it means that our camera is located right in the center of the cube. That is why we move it 4 units along the z-axis, to see the cube from the outside. Now we need to attach an actual camera object - of type `J3D.Camera`. With no parameters passed, the constructor it will create a default perspective camera with 45 degree field of view - useful for most simple cases.
+
+We also need to instruct the engine that this is our point of view when rendering. We do that by assigning the camera transform to the `camera` property of the engine object.  
 
 Finally, using `scene.add` we add ALL the transforms to the scene, including the light and the camera. Our setup is now ready, we can start rendering. 
 
