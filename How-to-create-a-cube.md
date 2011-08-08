@@ -1,6 +1,6 @@
 _Note: Please refer to the [Hello Cube](http://www.everyday3d.com/j3d/demo/000_HelloCube.html) demo to see this code at work._
 
-Here's a complete code listing to make a red rotating cube animation with J3D. Place this code inside a `<script>` tag in your document's `<head>` section:
+Here's a complete code listing to make a red rotating cube animation with J3D. Place this code in your document's `<head>` section:
 
 	<script type="text/javascript" src="j3d.js"></script>
 	<script>
@@ -55,11 +55,13 @@ Before we do this however, we can define a background color (called 'clear color
 
 ## Transforms
 
-In J3D every object in the scene is a `transform`. We start by creating an instance of `J3D.Transform` and later attach different elements to it. This simple scene has a light, a cube and a camera - all of them are transforms. A transform in itself is an invisible point in space that has a position, rotation and scale.
+In J3D every object in the scene is a transform. A transform is an invisible point in space that has a position, rotation and scale. You can it's properties like `position`, `rotation` or `scale` to position it in space and animate it your objects. Transforms can also be nested forming hierarchies.
+
+We start by creating an instance of `J3D.Transform` and later attach different elements to it to specify it's function: whether it's a solid object, a particle system or a light source. Sometimes empty transforms make sense, if they are part of a larger hierarchy. In this tutorial, our simple scene has a light, a cube and a camera - all of them are transforms.
 
 ## Light sources
 
-Ambient light alone will allow us to see colors but everything will be flat - since it simulates light coming from any direction at any angle, making all the object have a uniform color. To add depth to the scene we need a directional light as well. Directional light is used to defined big but distant light sources - ex. the sun. Since they are so distant, we can approximate that all the rays coming from this source are parallel. Directional light is the only light type currently supported by J3D.
+Ambient light, as defined above, will allow us to see colors but everything will be flat. Since it simulates light coming from any direction at any angle,  all the object lit with ambient light will have a uniform color. To add depth to the scene we need a directional light as well. Directional light is used for distant light sources - like the sun. Because they are so far, we can approximate that all the rays coming from this source are parallel. Directional light is the only light type currently supported by J3D.
 
 Going back to our transform that will be the light source: it has a `light` property to which we assign an instance of `J3D.Light`. This way we inform the engine that this is a light source. Note that in case of directional light, it's position and rotation in space doesn't matter - only the direction of the light does.
 
