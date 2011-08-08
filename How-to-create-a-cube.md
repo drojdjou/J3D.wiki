@@ -51,11 +51,11 @@ The main element of any J3D application is the `engine` object - you need to cre
 
 Once initialized, the `engine` exposes a `scene` property to which you can add the objects that populate your 3d world. 
 
-Before we do this however, we can define a background color (called 'clear color' in WebGL) and set the scene's `ambient` light property to a color value - this way object that are not lit by any light will not be entirely black. The `J3D.Color` class to define colors - the arguments are red, green, blue and alpha values in range [0-1] and some basic colors have predefined constants.
+Before we do this however, we can define a background color called 'clear color' in WebGL. We also set the scene's `ambient` light property to a color value. This way, if a 3d object is not lit by any other light source it will not be entirely black. J3D uses the class `J3D.Color` class to define colors - the arguments are red, green, blue and alpha values in range [0-1] and some basic colors have predefined constants.
 
 ## Transforms
 
-In J3D every object in the scene is a transform. A transform is an invisible point in space that has a position, rotation and scale. You can it's properties like `position`, `rotation` or `scale` to position it in space and animate it your objects. Transforms can also be nested forming hierarchies.
+In J3D every object in the scene is a transform. A transform is an invisible point in space that has a position, rotation and scale. You can manipulate it's properties like `position`, `rotation` or `scale` to move it around in 3d space. Transforms can also be nested, to form hierarchies.
 
 We start by creating an instance of `J3D.Transform` and later attach different elements to it to specify it's function: whether it's a solid object, a particle system or a light source. Sometimes empty transforms make sense, if they are part of a larger hierarchy. In this tutorial, our simple scene has a light, a cube and a camera - all of them are transforms.
 
