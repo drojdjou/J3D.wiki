@@ -61,9 +61,9 @@ We start by creating an instance of `J3D.Transform` and later attach different e
 
 ## Light sources
 
-Ambient light, as defined above, will allow us to see colors but everything will be flat. Since it simulates light coming from any direction at any angle,  all the object lit with ambient light will have a uniform color. To add depth to the scene we need a directional light as well. Directional light is used for distant light sources - like the sun. Because they are so far, we can approximate that all the rays coming from this source are parallel. Directional light is the only light type currently supported by J3D.
+Ambient light, as defined above, will allow us to see colors but everything will be flat. Since it simulates light coming from any direction at any angle,  all the objects lit with ambient light will have a uniform color. To add depth to the scene we need a directional light as well. Directional light is used for distant light sources - like the sun. Because they are so far, we can approximate that all the rays coming from this source are parallel. Directional light is the only light type currently supported by J3D.
 
-Going back to our transform that will be the light source: it has a `light` property to which we assign an instance of `J3D.Light`. This way we inform the engine that this is a light source. Note that in case of directional light, it's position and rotation in space doesn't matter - only the direction of the light does.
+Going back to our transform that will be the light source: it has a `light` property to which we assign an instance of `J3D.Light`. This way we inform the engine that this is a light source. Note that in case of directional light, it's position and rotation in space don't matter - only the direction of the light does.
 
 ## 3D Objects - geometries and renderers
 
