@@ -48,14 +48,13 @@ In the same folder as the exported files create an HTML file that looks like tha
 	<script type="text/javascript" src="../../build/j3d.js"></script>
 	<script>
 		var mx = 0, my = 0;
-		var jsonScene, root, chair;
+		var root, chair;
 		
 		window.onload = function() {
 			engine = new J3D.Engine();
 			
 			J3D.Loader.loadJSON("tutorial.json", function(jsmeshes) { 
 				J3D.Loader.loadJSON("tutorialScene.json", function(jsscene) { 
-					jsonScene = jsscene;
 					J3D.Loader.parseJSONScene(jsscene, jsmeshes, engine);
 					root = engine.scene.find("root");
 					chair = engine.scene.find("root/chair");
@@ -79,7 +78,17 @@ In the same folder as the exported files create an HTML file that looks like tha
 	
 Of course you can set the path to `j3d.js` to a local copy if you have it around. Now you can run this file in your web browser, but remember to run it through a web server since the code makes HTTP requests.
 
-What this code does is to load the `tutscene.json` 
+What this code does is to load the `tutorial.json` using the `J3D.Loader.loadJSON` method. This file contains all the geometry data for all the objects in the scene. 
+
+Once that file is loaded, the code loads another file called `tutorialScene.json`. This file was created by the exporter as well - it holds the informstion about the scene, including paths to textures, materials, gemoetries and all the positions and rotstions of all objects.
+
+When both files are loaded we can create the scene in J3D. It's very easy - just call the `J3D.Loader.parseJSONScene` method passing the geometry JSON and the scene JSON files as arguments. The third argument is the instance of the engine created just at the beginning.
+
+Next, using `engine.scene.find` you can get hold of individual objects in the scene. To find it pass the name of the object. Remember that the Unity exporter converts all the names to lower case and replaces spaces with the underscore character. Getting references to the object in your scene is useful if you want to animate those objects for example.
+
+Finally, the draw function is called, which uses `requestAnimationFrame` to call itself repeatedly. All you need to do at each frame is to call `engine.render()`. This is also a good place to animate any objects - like the chair and the root transform of the scene above.
+
+If everything went ok, you should see the scene rotating like this:
 
 ![8. The scene in WebGL!](http://www.everyday3d.com/j3d/tutorials/unity-exporter/08-webgl.jpg)
 
