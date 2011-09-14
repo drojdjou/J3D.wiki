@@ -2,8 +2,8 @@ This tutorial illustrates how to export a simple scene from Unity3D to J3D. The 
 
 To complete this tutorial you'll need to files. 
 
-1. The package containing a sample scene that will be exported to J3D/WebGL (link coming soon)
-2. The package containing the Unity Exporter scripts (link coming soon)
+1. [The package containing a sample scene that will be exported to J3D/WebGL](http://www.everyday3d.com/j3d/tutorials/unity-exporter/tutorial-scene.unitypackage)
+2. [The package containing the Unity Exporter scripts](http://www.everyday3d.com/j3d/tutorials/unity-exporter/unity-exporter.unitypackage)
 
 Download both files to your hard-drive, open Unity3D and create a new project. Next, right-click in the Project panel and choose "Import Package..."
 
