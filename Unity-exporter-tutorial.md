@@ -17,7 +17,7 @@ The project contains a few assets - meshes, materials and textures, as well as a
 
 ![3. Open the tutorial scene](http://www.everyday3d.com/j3d/tutorials/unity-exporter/03-scene.jpg)
 
-The scene features a few objects on a floor as well as a camera and one light source. J3D supports only directional ights so far, so this is the type of light used here.
+The scene features a few objects on a floor as well as a camera and one light source. J3D supports only directional lights so far, so this is the type of light used here.
 
 ![4. Import the exporter package](http://www.everyday3d.com/j3d/tutorials/unity-exporter/04-exporter.jpg)
 
@@ -27,7 +27,11 @@ Right-click the Project panel again and choose "Import Package..." again. This t
 
 As soon as you import the package, a new folder called "Editor" will appear in the project panel as well as a new main menu item called J3D. it typically comes between Terrain and Window menus. Select all the objects on the scene using Crtl/Cmd+A in the Hierarchy panel or in the Scene view and from the J3D menu choose "Export".
 
-A panel giving you a few options will appear. You do not need to modify anything, just hit "Export" at the bottom. Choose a name for your file (ex. tutscene) and save it in a folder of your choice.
+![6. J3D Menu](http://www.everyday3d.com/j3d/tutorials/unity-exporter/06-texture.jpg)
+
+When you try to export the scene for the first time, you will most likely get warnings similar to ones on the screen above (1). Unity has a built in PNG encode function, but it only accepts textures in a specific format. Until I managed to automate this process, you'll need to set ALL the testures that are being exported (2) to the right format: texture type "Advanced" (3), texture format "ARGB32" (4). After you set those values click apply (5). Do this for all the textures in the folder and then export the scene again - this time you shouldn't get any warnings.
+
+A panel giving you a few options will appear. You do not need to modify anything, just hit "Export" at the bottom. Choose a name for your file (I named it just `tutorial.json`) and save it in a folder of your choice.
 
 ![6. J3D exporter settings](http://www.everyday3d.com/j3d/tutorials/unity-exporter/06-panel.jpg)
 
@@ -35,6 +39,55 @@ This are the files that the exporting script should save in your directory. Basi
 
 ![7. Exported files](http://www.everyday3d.com/j3d/tutorials/unity-exporter/07-exported-files.jpg)
 
-_TBC_
+In the same folder as the exported files create an HTML file that looks like that:
+
+	<html> 
+	 
+	<head> 
+	<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1"> 
+	<script type="text/javascript" src="../../build/j3d.js"></script>
+	<script>
+		var mx = 0, my = 0;
+		var jsonScene, root, chair;
+		
+		window.onload = function() {
+			engine = new J3D.Engine();
+			
+			J3D.Loader.loadJSON("tutorial.json", function(jsmeshes) { 
+				J3D.Loader.loadJSON("tutorialScene.json", function(jsscene) { 
+					jsonScene = jsscene;
+					J3D.Loader.parseJSONScene(jsscene, jsmeshes, engine);
+					root = engine.scene.find("root");
+					chair = engine.scene.find("root/chair");
+					draw();
+				})
+			});
+		}
+		
+		function draw() {
+			root.rotation.y += 0.005;
+			chair.rotation.y -= 0.01;
+			engine.render();
+			requestAnimationFrame(draw);
+		}
+			
+	</script>
+	
+	</head> 
+	<body></body> 
+	</html> 
+	
+Of course you can set the path to `j3d.js` to a local copy if you have it around. Now you can run this file in your web browser, but remember to run it through a web server since the code makes HTTP requests.
+
+What this code does is to load the `tutscene.json` 
 
 ![8. The scene in WebGL!](http://www.everyday3d.com/j3d/tutorials/unity-exporter/08-webgl.jpg)
+
+
+
+
+
+
+
+
+
