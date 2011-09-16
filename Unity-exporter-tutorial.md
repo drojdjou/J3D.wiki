@@ -92,6 +92,12 @@ If everything went ok, you should see the scene like this:
 
 ![8. The scene in WebGL!](http://www.everyday3d.com/j3d/tutorials/unity-exporter/08-webgl.jpg)
 
+You can also see the example live [here](http://www.everyday3d.com/j3d/tutorials/unity-exporter/tutorial.html). In case of problems, all the exported files are also in the [repository](https://github.com/drojdjou/J3D/tree/master/demo/exporter-tutorial).
+
+That's all for now! If you have any questions open an issue above or send me an email to bartek / at / everyday3d / com. 
+
+Thanks!
+
 
 
 
