@@ -35,7 +35,7 @@ A panel giving you a few options will appear. You do not need to modify anything
 
 ![6. J3D exporter settings](http://www.everyday3d.com/j3d/tutorials/unity-exporter/06-panel.jpg)
 
-This are the files that the exporter script should save in your directory. Basically these are textures files in PNG format and two json files - one has the geometry definitions, the other one describes all the objects in the scene, their positions, types, materials etc.
+This are the files that the exporter script should save in your directory. Basically these are textures files in PNG format and two json files.
 
 ![7. Exported files](http://www.everyday3d.com/j3d/tutorials/unity-exporter/07-exported-files.jpg)
 
