@@ -21,7 +21,7 @@ Here's a complete code listing to make a red rotating cube animation with J3D. P
 		cube = new J3D.Transform();
 		cube.geometry = J3D.Primitive.Cube(1, 1, 1);		
 		cube.renderer = new J3D.Phong();
-		cube.renderer.color = new J3D.Color(1,0,0,1);
+		cube.renderer.uColor = new J3D.Color(1,0,0,1);
 		
 		camera = new J3D.Transform();
 		camera.camera = new J3D.Camera();
