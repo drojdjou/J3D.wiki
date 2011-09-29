@@ -20,7 +20,7 @@ Here's a complete code listing to make a red rotating cube animation with J3D. P
 		
 		cube = new J3D.Transform();
 		cube.geometry = J3D.Primitive.Cube(1, 1, 1);		
-		cube.renderer = new J3D.Phong();
+		cube.renderer = J3D.BuiltinShaders.fetch("Phong");
 		cube.renderer.uColor = new J3D.Color(1,0,0,1);
 		
 		camera = new J3D.Transform();
@@ -67,7 +67,7 @@ Going back to our transform that will be the light source: it has a `light` prop
 
 ## 3D Objects - geometries and renderers
 
-The cube transform that we create next will hold our 3d cube object. A 3d object needs to have two properties: `geometry` that defines it's shape and `renderer` that defined how it will look. For the shape we use the build in `J3D.Primitive.Cube` function to create a cube of size 1. As the renderer we use the built-in `J3D.Phong` shader. Phong is a shader that can be either flat colored or use a texture and it reacts to light. In this simple case we will use just a flat red color, as defined by assigning an instance of `J3D.Color` to the `color` property of the renderer.
+The cube transform that we create next will hold our 3d cube object. A 3d object needs to have two properties: `geometry` that defines it's shape and `renderer` that defined how it will look. For the shape we use the build in `J3D.Primitive.Cube` function to create a cube of size 1. As the renderer we use one of the built-in shaders called "Phong". Phong is a shader that can be either flat colored or use a texture and it reacts to light. In this simple case we will use just a flat red color, as defined by assigning an instance of `J3D.Color` to the `color` property of the renderer.
 
 ## Cameras
 
